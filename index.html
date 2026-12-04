@@ -1,405 +1,66 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Simple Slides</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Drawing Intelligence</title>
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="css/game-ui.css?v=responsive-slide-2">
+  <script src="script.js" defer></script>
 </head>
 <body>
   <header class="site-header">
-    <div class="header-block header-left">
-      <p>GSAPP</p>
-      <p>Columbia University</p>
+    <div class="header-credit">
+      <span>GSAPP</span>
+      <span>Columbia University</span>
     </div>
-    <h1>Drawing Intelligence</h1>
-    <div class="header-block header-right">
-      <p>Varun SA</p>
-      <p>MS CDP</p>
+    <h1><span>Drawing</span> Intelligence</h1>
+    <div class="header-credit author">
+      <span>Varun SA</span>
+      <span>MS CDP</span>
     </div>
   </header>
 
-  <nav class="section-nav">
-    <button id="section-prev" type="button">&lt;</button>
-    <button id="section-next" type="button">&gt;</button>
-  </nav>
-
-  <main class="page-body">
-
-    <!-- ==================== SLIDE 1 ==================== -->
-    <section class="slide section-target">
-      <h2 class="slide-title">1. Introduction</h2>
-      <div class="split-layout left-text">
-        <div class="text-box" style="overflow: hidden;">
-          <!-- SLIDE 1: TEXT CONTENT GOES HERE -->
-          <p><strong>Drawing Intelligence: Sketching as a Computational Language</strong></p>
-          <br>
-          <p>This project explores drawing as a language used to communicate with computers.</p>
-          
-          <div style="width: 110%; margin-left: -5%; margin-top: 3.5vh; display: flex; justify-content: center;">
-            <img src="drawings/keywords-drawings1.png" alt="Keywords Drawing" style="width: 100%; height: auto;">
+  <main class="presentation" aria-label="Presentation slides" tabindex="0">
+    <section class="slide" id="slide-1" aria-label="Slide 1 of 6">
+      <div class="slide-frame">slide 1</div>
+    </section>
+    <section class="slide" id="slide-2" aria-label="Slide 2 of 6">
+      <div class="slide-frame">slide 2</div>
+    </section>
+    <section class="slide" id="slide-3" aria-label="Slide 3 of 6">
+      <div class="slide-frame video-carousel-frame">
+        <div class="video-carousel" role="group" aria-label="Slide 3 videos">
+          <span class="video-carousel-count" aria-live="polite" aria-atomic="true">1/3</span>
+          <button class="video-carousel-previous" type="button" aria-label="Previous video" disabled>&lt;</button>
+          <div class="video-carousel-page">
+            <video src="videos/sketch-mcp-codex-30sec-cut.mp4" muted loop playsinline aria-label="Sketch MCP Codex demo"></video>
+            <h2 class="video-carousel-title"><span>Experiment-1: Sketch tool + RhinoMCP + Codex</span></h2>
           </div>
-        </div>
-        <div class="viewport" style="display: flex; flex-direction: column;">
-          <!-- SLIDE 1: VIEWPORT CONTENT GOES HERE -->
-          <div class="video-grid">
-            <video src="videos/slide-1/harold 1.mp4" autoplay loop muted playsinline></video>
-            <video src="videos/slide-1/harold 2.mp4" autoplay loop muted playsinline></video>
-            <video src="videos/slide-1/harold 3.mp4" autoplay loop muted playsinline></video>
-            <video src="videos/slide-1/harold 4.mp4" autoplay loop muted playsinline></video>
+          <div class="video-carousel-page" hidden>
+            <video src="videos/crayon-demo-35sec-cut.mp4" preload="metadata" muted loop playsinline aria-label="Crayon demo"></video>
+            <h2 class="video-carousel-title"><span>Prototype-1: "Crayon" - a Rhino plugin made at AEC Tech Hackathon 2026</span></h2>
+            <p class="video-carousel-credit" role="note"><span>by Varun, Kevin, Ansh, Anmol</span></p>
           </div>
-          <div style="font-size: 0.8vw; color: var(--body-text); padding: 0 1.25vw; margin-top: 0.5vh; text-align: center;">
-            Credits: Clips from "Harold and the Purple Crayon" read aloud by Storytime Sunshine on YouTube.
+          <div class="video-carousel-page" hidden>
+            <video src="videos/treehouse-timelapse-30sec-cut-extra2.mp4" preload="metadata" muted loop playsinline aria-label="Treehouse timelapse"></video>
+            <h2 class="video-carousel-title"><span>Treehouse timelapse - a little project using Crayon</span></h2>
           </div>
+          <button class="video-carousel-next" type="button" aria-label="Next video" disabled>&gt;</button>
         </div>
       </div>
     </section>
-    
-    <!-- ==================== SLIDE 2 ==================== -->
-    <section class="slide section-target">
-      <h2 class="slide-title">2. Spectrum of human language</h2>
-      <div class="split-layout right-text slide-2-layout">
-        <div class="text-box">
-          <!-- SLIDE 2: TEXT CONTENT GOES HERE -->
-          <div class="game-ui">
-            
-            <!-- Top: Card with arrows -->
-            <div class="card-container">
-              <button class="card-btn card-prev" type="button" aria-label="Previous card">&lt;</button>
-              <div class="card">
-                <img src="cards/1.png" alt="Card 1">
-                <span class="card-number">Card 1</span>
-              </div>
-              <button class="card-btn card-next" type="button" aria-label="Next card">&gt;</button>
-              <button class="remove-card-btn" type="button" hidden>Remove</button>
-            </div>
-
-            <!-- Middle: 4 Sliders -->
-            <div class="sliders-container">
-              <div class="slider-group">
-                <label>X - Language Medium:</label>
-                <div class="slider-with-labels">
-                  <span class="left-label">Abstracted</span>
-                  <input type="range" id="slider-x" min="-10" max="10" step="0.5" value="0">
-                  <span class="right-label">Mimetic</span>
-                </div>
-                <div class="slider-value" id="value-x">0</div>
-              </div>
-              <div class="slider-group">
-                <label>Y - Language Meaning:</label>
-                <div class="slider-with-labels">
-                  <span class="left-label">Conceptual</span>
-                  <input type="range" id="slider-y" min="-10" max="10" step="0.5" value="0">
-                  <span class="right-label">Perceptual</span>
-                </div>
-                <div class="slider-value" id="value-y">0</div>
-              </div>
-              <div class="slider-group">
-                <label>Z - Data Structure:</label>
-                <div class="slider-with-labels">
-                  <span class="left-label">Dimensions</span>
-                  <input type="range" id="slider-z" min="0" max="5" step="0.5" value="0">
-                  <span class="right-label"></span>
-                </div>
-                <div class="slider-value" id="value-z">0</div>
-              </div>
-              <div class="slider-group">
-                <label>W - Language Precision:</label>
-                <div class="slider-with-labels">
-                  <span class="left-label">Interpretive</span>
-                  <input type="range" id="slider-w" min="-10" max="10" step="0.5" value="0">
-                  <span class="right-label">Deterministic</span>
-                </div>
-                <div class="slider-value" id="value-w">0</div>
-              </div>
-            </div>
-
-            <!-- Bottom: Plot button -->
-            <div class="plot-container">
-              <button class="plot-btn">Plot</button>
-            </div>
-            
-          </div>
-        </div>
-        <div class="viewport" id="human-spectrum-language-viewport">
-          <!-- SLIDE 2: VIEWPORT CONTENT GOES HERE -->
-          <button class="viewport-expand-button" type="button" aria-label="Expand viewport" aria-pressed="false">
-            <span aria-hidden="true">&#x26F6;</span>
-          </button>
-        </div>
-      </div>
+    <section class="slide" id="slide-4" aria-label="Slide 4 of 6">
+      <div class="slide-frame">slide 4</div>
     </section>
-
-    <!-- ==================== SLIDE 3 ==================== -->
-    <section class="slide section-target">
-      <h2 class="slide-title">3. Evolution of Human Computer Interaction.</h2>
-      <div class="split-layout">
-        <div class="viewport" style="display: flex; justify-content: center; align-items: center; height: 100%;">
-          <!-- SLIDE 3: VIEWPORT CONTENT GOES HERE -->
-          <img src="drawings/HCI-timeline-slide-trans.png" alt="HCI Timeline" style="height: 100%; width: auto; max-width: 100%; object-fit: contain;">
-        </div>
-      </div>
+    <section class="slide" id="slide-5" aria-label="Slide 5 of 6">
+      <div class="slide-frame">slide 5</div>
     </section>
-
-    <!-- ==================== SLIDE 4 ==================== -->
-    <section class="slide section-target">
-      <h2 class="slide-title">4. Communication with AI.</h2>
-      <div class="split-layout left-text">
-        <div class="text-box slide4-text-box">
-          <!-- SLIDE 4: TEXT CONTENT GOES HERE -->
-          <p>The chatbot user interface is not sufficient to communicate form, spatial, shapes related data.</p>
-          <h3 class="slide4-question">How do I communicate?</h3>
-          <div class="slide4-sketch-grid">
-            <img src="imgs/slide-4/here1.png" alt="Sketch indicating a position in space">
-            <img src="imgs/slide-4/path1.png" alt="Sketch communicating a motion path">
-            <img src="imgs/slide-4/shape1.png" alt="Sketch communicating a shape">
-            <img class="slide4-workflow-sketch" src="imgs/slide-4/workflow.png" alt="Sketch communicating a non-linear workflow">
-          </div>
-        </div>
-        <div class="viewport" style="position: relative; padding: 2vw; height: 100%; border-radius: 8px;">
-          <!-- SLIDE 4: VIEWPORT CONTENT GOES HERE -->
-          <img src="imgs/slide-4/chatgpt-ui-img1.png" alt="ChatGPT UI" style="position: absolute; top: 2vw; left: 0; width: 60%; max-height: 55%; object-fit: contain;">
-          <img src="imgs/slide-4/claude-revit-connection.jpg" alt="Claude Revit Connection" style="position: absolute; bottom: 2vw; right: 2vw; width: 60%; max-height: 55%; object-fit: contain;">
-        </div>
-      </div>
+    <section class="slide video-grid" id="slide-6" aria-label="Slide 6 of 6: Drawing videos">
+      <video src="summer/videos/slide-1/harold%201.mp4" muted loop playsinline aria-label="Drawing video 1"></video>
+      <video src="summer/videos/slide-1/harold%202.mp4" muted loop playsinline aria-label="Drawing video 2"></video>
+      <video src="summer/videos/slide-1/harold%203.mp4" muted loop playsinline aria-label="Drawing video 3"></video>
+      <video src="summer/videos/slide-1/harold%204.mp4" muted loop playsinline aria-label="Drawing video 4"></video>
     </section>
-
-    <!-- ==================== SLIDE 5 ==================== -->
-    <section class="slide section-target" id="slide-5">
-      <h2 class="slide-title">5. Reference and Inspirational projects</h2>
-      
-      <div class="split-layout slide5-layout" style="position: relative;">
-        <!-- Navigation Buttons & Counter -->
-        <button id="slide5-prev" class="slide5-nav-btn slide5-prev-btn">&lt;</button>
-        <button id="slide5-next" class="slide5-nav-btn slide5-next-btn">&gt;</button>
-        <span id="slide5-counter" class="slide5-counter-text">Page 1 / 7</span>
-        
-        <!-- PAGE 1 -->
-        <div class="slide5-page" id="slide5-page1">
-          <!-- Headings -->
-          <div class="slide5-headings">
-            <h3>Past Projects</h3>
-            <h3>Active Projects</h3>
-          </div>
-          
-          <!-- Columns layout -->
-          <div class="slide5-columns">
-            <!-- Left column (Past Projects) - 4 cells -->
-            <div class="slide5-grid-left">
-              <div class="slide5-cell-container">
-                <video src="videos/slide-5/silk-krazy.mp4#t=7" playsinline muted controls class="slide5-video"></video>
-                <div class="slide5-cell-caption">SILK: Sketching Interfaces Like Krazy</div>
-              </div>
-              <div class="slide5-cell-container">
-                <video src="videos/slide-5/draw-talk.mp4#t=6" playsinline muted controls class="slide5-video"></video>
-                <div class="slide5-cell-caption">DrawTalking</div>
-              </div>
-              <div class="slide5-cell-container">
-                <video src="videos/slide-5/control-net.mp4#t=0.01" playsinline muted controls class="slide5-video"></video>
-                <div class="slide5-cell-caption">Stable Diffusion: ControlNet</div>
-              </div>
-              <div class="slide5-cell-container">
-                <video src="videos/slide-5/robo-sketch.mp4#t=23" playsinline muted controls class="slide5-video"></video>
-                <div class="slide5-cell-caption">RoboSketch</div>
-              </div>
-            </div>
-            
-            <!-- Right column (Active Projects) - 2 cells -->
-            <div class="slide5-grid-right">
-              <div class="slide5-cell-container">
-                <img src="imgs/slide-5/claude-design-draw-img1.webp" alt="Claude Design Draw" class="slide5-image">
-                <div class="slide5-cell-caption">Claude Design - Canvas Draw</div>
-              </div>
-              <div class="slide5-cell-container">
-                <img src="imgs/slide-5/sketch-rhino-img1.png" alt="Sketch Rhino" class="slide5-image">
-                <div class="slide5-cell-caption">Rhino 9 BETA - Markup Tool</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Placeholder for other 6 pages -->
-        <div class="slide5-page slide5-page-split" id="slide5-page2" style="display: none;">
-          <div class="viewport" style="display: flex; justify-content: center; align-items: center; background-color: #000;">
-            <!-- Left content box -->
-            <video src="videos/slide-5/silk-krazy.mp4" class="slide5-video" muted playsinline data-autoplay="true" style="height: 90%; width: auto; max-width: 100%;"></video>
-          </div>
-          <div class="text-box">
-            <!-- Right text box -->
-            <div class="slide5-headings" style="display: block;">
-              <h3>SILK: Sketching Interfaces Like Krazy</h3>
-            </div>
-            <p><em>by James A. Landay PhD at Carnegie Mellon University (CMU)</em></p>
-            <br>
-            <p>SILK is an interface sketching system where you can draw UI elements like buttons or sliders by hand, and the system recognizes them and makes them interactive. It helps designers stay in the sketching phase longer before moving to programming the UI elements.</p>
-          </div>
-        </div>
-        
-        <div class="slide5-page slide5-page-split" id="slide5-page3" style="display: none;">
-          <div class="viewport" style="display: flex; justify-content: center; align-items: center; background-color: #000;">
-            <video src="videos/slide-5/draw-talk.mp4" class="slide5-video" muted playsinline data-autoplay="true" style="height: 90%; width: auto; max-width: 100%;"></video>
-          </div>
-          <div class="text-box">
-            <div class="slide5-headings" style="display: block;">
-              <h3>DrawTalking</h3>
-            </div>
-            <p><em>by Karl Toby Rosenberg</em></p>
-            <br>
-            <p>DrawTalking is an interface where sketches, speech, and text labels are correlated with one another. It learns to associate sketches with objects and verbs with specific movements, allowing users to animate scenes using spoken commands.</p>
-          </div>
-        </div>
-        
-        <div class="slide5-page slide5-page-split" id="slide5-page4" style="display: none;">
-          <div class="viewport" style="display: flex; justify-content: center; align-items: center; background-color: #000;">
-            <video src="videos/slide-5/control-net.mp4" class="slide5-video" muted playsinline data-autoplay="true" style="height: 90%; width: auto; max-width: 100%;"></video>
-          </div>
-          <div class="text-box">
-            <div class="slide5-headings" style="display: block;">
-              <h3>Stable Diffusion: ControlNet</h3>
-            </div>
-            <p>Stable Diffusion with ControlNet allows you to generate images by providing sketches. The model identifies the lines in the input image, understands the structure you’ve drawn, and generates detailed, styled images based on it. It demonstrates how AI can respond meaningfully to sketch input.</p>
-          </div>
-        </div>
-        
-        <div class="slide5-page slide5-page-split" id="slide5-page5" style="display: none;">
-          <div class="viewport" style="display: flex; justify-content: center; align-items: center; background-color: #000;">
-            <video src="videos/slide-5/robo-sketch.mp4" class="slide5-video" muted playsinline data-autoplay="true" style="height: 90%; width: auto; max-width: 100%;"></video>
-          </div>
-          <div class="text-box">
-            <div class="slide5-headings" style="display: block;">
-              <h3>RoboSketch</h3>
-            </div>
-            <p><em>by a team of researchers from KAIST (Korea Advanced Institute of Science and Technology)</em></p>
-            <br>
-            <p>RoboSketch is an interactive tool that lets you draw directly in 3D space along different planes. The sketch creates a kind of skeletal framework, which can then be animated to explore motion and form.</p>
-          </div>
-        </div>
-        
-        <div class="slide5-page slide5-page-split" id="slide5-page6" style="display: none;">
-          <div class="viewport" style="display: flex; justify-content: center; align-items: center; background-color: #000;">
-            <img src="imgs/slide-5/claude-design-draw-img2.png" alt="Claude Design Draw" style="height: 90%; width: auto; max-width: 100%; object-fit: contain;">
-          </div>
-          <div class="text-box">
-            <div class="slide5-headings" style="display: block;">
-              <h3>Claude Design - Canvas Draw</h3>
-            </div>
-            <p><em>by Anthropic</em></p>
-            <br>
-            <p>Claude's AI agent chatbot is connected to a canvas to recieve drawing input as a part of the prompt. It assists with coding user interfaces and interaction design.</p>
-          </div>
-        </div>
-        
-        <div class="slide5-page slide5-page-split" id="slide5-page7" style="display: none;">
-          <div class="viewport" style="display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 1vw; padding: 1vw; background-color: #000; height: 100%; overflow: hidden;">
-            <img src="imgs/slide-5/sketch-rhino-img1.png" alt="Rhino Sketch 1" style="width: 100%; height: 100%; object-fit: contain; min-height: 0;">
-            <img src="imgs/slide-5/sketch-rhino-img2.png" alt="Rhino Sketch 2" style="width: 100%; height: 100%; object-fit: contain; min-height: 0;">
-            <img src="imgs/slide-5/sketch-rhino-img3.png" alt="Rhino Sketch 3" style="width: 100%; height: 100%; object-fit: contain; min-height: 0;">
-            <img src="imgs/slide-5/sketch-rhino-img4.jpg" alt="Rhino Sketch 4" style="width: 100%; height: 100%; object-fit: contain; min-height: 0;">
-          </div>
-          <div class="text-box">
-            <div class="slide5-headings" style="display: block;">
-              <h3>Rhino 9 BETA - Markup Tool</h3>
-            </div>
-            <p><em>by McNeel</em></p>
-            <br>
-            <p>allows designers to use a stylus to sketch and annotate directly over Rhino viewports.</p>
-          </div>
-        </div>
-
-      </div>
-    </section>
-    
-    <!-- ==================== SLIDE 6 ==================== -->
-    <section class="slide section-target">
-      <h2 class="slide-title">6. Computational Design Experiments.</h2>
-      <div class="split-layout right-text">
-        <div class="text-box">
-          <!-- SLIDE 6: TEXT CONTENT GOES HERE -->
-          <p>I am making different types of 3D drawing tools, and experimenting with their potential uses:</p>
-          <br>
-          <p>1) direct 3D "pipe" drawing<br>&nbsp;&nbsp;&nbsp;&nbsp;drawing planes, objects in 3D space</p>
-          <br>
-          <p>2) 2D raster drawings<br>&nbsp;&nbsp;&nbsp;&nbsp;inserted onto planes in 3D viewport</p>
-          <br>
-          <p>3) Traditional CAD style drawings<br>&nbsp;&nbsp;&nbsp;&nbsp;SPLINES, polyline, etc.</p>
-          <br>
-          <p>Devices required, Changes in workspace desk setups?</p>
-          <br>
-          <div style="padding: 0.5vw;">
-            <img src="imgs/slide-6/device_config.png" alt="Device Configuration" style="width: 100%; height: auto;">
-          </div>
-        </div>
-        <div class="viewport" style="display: flex; justify-content: center; align-items: center; padding: 1vw;">
-          <!-- SLIDE 6: VIEWPORT CONTENT GOES HERE -->
-          <video src="videos/slide-6/omniverse-app-demo1.mp4" autoplay loop muted playsinline style="max-height: 100%; max-width: 100%; object-fit: contain;"></video>
-        </div>
-      </div>
-    </section>
-    
-    <!-- ==================== SLIDE 7 ==================== -->
-    <section class="slide section-target" id="slide-7">
-      <h2 class="slide-title">7. Books, Essays, Papers.</h2>
-      <div class="slide7-grid">
-        <figure class="slide7-item">
-          <img src="imgs/readings-book-covers/linkography.jpg" alt="Linkography book cover">
-          <figcaption>
-            <span>Linkography: Unfolding the Design Process</span>
-            <span class="slide7-author">Gabriela Goldschmidt</span>
-          </figcaption>
-        </figure>
-        <figure class="slide7-item">
-          <img src="imgs/readings-book-covers/sketches-of-thought.png" alt="Sketches of Thought book cover">
-          <figcaption>
-            <span>Sketches of Thought</span>
-            <span class="slide7-author">Vinod Goel</span>
-          </figcaption>
-        </figure>
-        <figure class="slide7-item">
-          <img src="imgs/readings-book-covers/robin-evans.jpg" alt="Robin Evans book cover">
-          <figcaption>
-            <span>Translations from Drawing to Building</span>
-            <span class="slide7-author">Robin Evans</span>
-          </figcaption>
-        </figure>
-        <figure class="slide7-item">
-          <img src="imgs/readings-book-covers/points-lines.jpg" alt="Points and Lines book cover">
-          <figcaption>
-            <span>Points + Lines: Diagrams and Projects for the City</span>
-            <span class="slide7-author">Stan Allen</span>
-          </figcaption>
-        </figure>
-        <figure class="slide7-item">
-          <img src="imgs/readings-book-covers/mario-carpo.jpg" alt="Mario Carpo book cover">
-          <figcaption>
-            <span>The Alphabet and the Algorithm</span>
-            <span class="slide7-author">Mario Carpo</span>
-          </figcaption>
-        </figure>
-        <figure class="slide7-item">
-          <img src="imgs/readings-book-covers/the-art-of-drawing.jpg" alt="The Art of Drawing book cover">
-          <figcaption>
-            <span>"The Art of Drawing"</span>
-            <span class="slide7-author">Mario Carpo</span>
-          </figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <!-- ==================== CAPSTONE RESEARCH FOUNDATIONS ==================== -->
-    <section class="slide section-target">
-      <h2 class="slide-title">Capstone Research Foundations</h2>
-      <div class="split-layout pdf-layout">
-        <iframe class="pdf-frame" src="pdfs/capstone-research-foundations.pdf" title="Capstone Research Foundations"></iframe>
-      </div>
-    </section>
-
   </main>
-
-  <script src="script.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
-  <script src="js/human-spectrum-language.js?v=23-card-deck-5d-labels"></script>
-  <script src="js/draw-tool.js"></script>
 </body>
 </html>

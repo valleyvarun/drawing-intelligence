@@ -1,89 +1,124 @@
-document.addEventListener("DOMContentLoaded", () => {
-  const sectionTargets = Array.from(document.querySelectorAll(".section-target"));
-  const sectionPrev = document.getElementById("section-prev");
-  const sectionNext = document.getElementById("section-next");
-  const slide2Layout = document.querySelector(".slide-2-layout");
-  const viewportExpandButton = slide2Layout?.querySelector(".viewport-expand-button");
-  const slide5 = document.getElementById("slide-5");
-  const slide5Prev = document.getElementById("slide5-prev");
-  const slide5Next = document.getElementById("slide5-next");
-  const slide5Counter = document.getElementById("slide5-counter");
-  const slide5Pages = Array.from(document.querySelectorAll(".slide5-page"));
-  let currentSlide5Page = 0;
+"use strict";
 
-  viewportExpandButton?.addEventListener("click", () => {
-    const isExpanded = slide2Layout.classList.toggle("is-viewport-expanded");
-    viewportExpandButton.setAttribute("aria-pressed", String(isExpanded));
-    viewportExpandButton.setAttribute("aria-label", isExpanded ? "Restore text area" : "Expand viewport");
-  });
+const presentation = document.querySelector(".presentation");
+const slides = Array.from(presentation.querySelectorAll(".slide"));
+const visibleVideoSlides = new Set();
+const activeVideos = new WeakSet();
+const playbackVisibilityThreshold = 0.75;
 
-  function updateSlide5Page() {
-    slide5Pages.forEach((page, index) => {
-      const isCurrent = index === currentSlide5Page;
-      page.style.display = isCurrent ? "flex" : "none";
+function updateVideoPlayback(slide) {
+  const slideIsActive = !document.hidden && visibleVideoSlides.has(slide);
 
-      page.querySelectorAll('video[data-autoplay="true"]').forEach((video) => {
-        if (isCurrent) {
-          video.play();
-        } else {
-          video.pause();
-          video.currentTime = 0;
-        }
+  for (const video of slide.querySelectorAll("video")) {
+    if (slideIsActive && !video.closest("[hidden]")) {
+      if (activeVideos.has(video)) continue;
+      activeVideos.add(video);
+      video.currentTime = 0;
+      video.play().catch(() => {
+        // The browser may block autoplay.
       });
+    } else {
+      activeVideos.delete(video);
+      video.pause();
+    }
+  }
+}
+
+const videoObserver = new IntersectionObserver((entries) => {
+  for (const entry of entries) {
+    if (entry.intersectionRatio >= playbackVisibilityThreshold) {
+      visibleVideoSlides.add(entry.target);
+    } else {
+      visibleVideoSlides.delete(entry.target);
+    }
+    updateVideoPlayback(entry.target);
+  }
+}, { root: presentation, threshold: playbackVisibilityThreshold });
+
+for (const slide of slides) {
+  if (slide.querySelector("video")) videoObserver.observe(slide);
+}
+
+document.addEventListener("visibilitychange", () => {
+  visibleVideoSlides.forEach(updateVideoPlayback);
+});
+
+for (const carousel of presentation.querySelectorAll(".video-carousel")) {
+  const slide = carousel.closest(".slide");
+  const pages = carousel.querySelectorAll(".video-carousel-page");
+  const count = carousel.querySelector(".video-carousel-count");
+  const previous = carousel.querySelector(".video-carousel-previous");
+  const next = carousel.querySelector(".video-carousel-next");
+  let currentIndex = 0;
+
+  function showPage(index) {
+    pages.forEach((page, pageIndex) => {
+      page.hidden = pageIndex !== index;
     });
-
-    if (slide5Counter) {
-      slide5Counter.innerText = `Page ${currentSlide5Page + 1} / ${slide5Pages.length}`;
-    }
+    currentIndex = index;
+    count.textContent = `${currentIndex + 1}/${pages.length}`;
+    updateVideoPlayback(slide);
   }
 
-  function moveSlide5Page(direction) {
-    const nextPage = currentSlide5Page + direction;
-    if (nextPage < 0 || nextPage >= slide5Pages.length) {
-      return false;
-    }
+  previous.disabled = next.disabled = pages.length < 2;
+  previous.addEventListener("click", () => showPage((currentIndex - 1 + pages.length) % pages.length));
+  next.addEventListener("click", () => showPage((currentIndex + 1) % pages.length));
+  showPage(0);
+}
 
-    currentSlide5Page = nextPage;
-    updateSlide5Page();
-    return true;
-  }
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const overlayVisibilityThreshold = 0.75;
 
-  slide5Prev?.addEventListener("click", () => moveSlide5Page(-1));
-  slide5Next?.addEventListener("click", () => moveSlide5Page(1));
+for (const overlay of presentation.querySelectorAll(".video-carousel-title, .video-carousel-credit")) {
+  const visibleText = overlay.querySelector("span");
+  const fullText = visibleText.textContent;
+  let typingTimer;
 
-  function getCurrentSectionIndex() {
-    if (!sectionTargets.length) {
-      return 0;
-    }
-    const currentTop = window.scrollY + (window.innerHeight * 0.065) + 1; // offset for the header
-    return sectionTargets.reduce((currentIndex, target, index) => {
-      return target.offsetTop <= currentTop ? index : currentIndex;
-    }, 0);
-  }
+  overlay.setAttribute("aria-label", fullText);
+  visibleText.setAttribute("aria-hidden", "true");
+  visibleText.textContent = "";
 
-  function moveSection(direction) {
-    if (!sectionTargets.length) {
+  const overlayObserver = new IntersectionObserver((entries) => {
+    clearInterval(typingTimer);
+    visibleText.textContent = "";
+    if (entries.at(-1).intersectionRatio < overlayVisibilityThreshold) return;
+
+    if (reducedMotion.matches) {
+      visibleText.textContent = fullText;
       return;
     }
-    const currentIndex = getCurrentSectionIndex();
-    if (sectionTargets[currentIndex] === slide5 && moveSlide5Page(direction)) {
-      return;
-    }
-    const nextIndex = Math.max(0, Math.min(sectionTargets.length - 1, currentIndex + direction));
-    sectionTargets[nextIndex].scrollIntoView({ behavior: "smooth", block: "start" });
-  }
 
-  sectionPrev?.addEventListener("click", () => moveSection(-1));
-  sectionNext?.addEventListener("click", () => moveSection(1));
+    let length = 1;
+    visibleText.textContent = fullText.slice(0, length);
+    typingTimer = setInterval(() => {
+      length += 1;
+      visibleText.textContent = fullText.slice(0, length);
+      if (length === fullText.length) clearInterval(typingTimer);
+    }, 35);
+  }, { root: presentation, threshold: overlayVisibilityThreshold });
 
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "ArrowLeft") {
-      event.preventDefault();
-      moveSection(-1);
-    }
-    if (event.key === "ArrowRight") {
-      event.preventDefault();
-      moveSection(1);
-    }
+  overlayObserver.observe(overlay.closest(".video-carousel-page"));
+}
+
+document.addEventListener("keydown", (event) => {
+  const direction = {
+    ArrowRight: 1,
+    ArrowDown: 1,
+    ArrowLeft: -1,
+    ArrowUp: -1,
+  }[event.key];
+
+  if (!direction || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  if (event.target instanceof Element && event.target.closest("input, textarea, select, [contenteditable], [role='slider']")) return;
+
+  event.preventDefault();
+  if (event.repeat || !presentation.clientHeight) return;
+
+  const currentIndex = Math.round(presentation.scrollTop / presentation.clientHeight);
+  const nextIndex = Math.max(0, Math.min(slides.length - 1, currentIndex + direction));
+
+  presentation.scrollTo({
+    top: nextIndex * presentation.clientHeight,
+    behavior: "instant",
   });
 });
