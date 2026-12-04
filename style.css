@@ -113,9 +113,15 @@ h1 span {
   width: min(100%, calc((100cqh - var(--count-space)) * 16 / 9 + 2 * (var(--control-size) + var(--control-gap))));
 }
 
-.video-carousel-count {
+.video-carousel-controls {
   grid-area: 1 / 2;
-  justify-self: end;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--control-gap);
+}
+
+.video-carousel-count {
   font-size: 0.875rem;
   font-variant-numeric: tabular-nums;
   line-height: var(--count-height);
@@ -184,6 +190,53 @@ h1 span {
   border-color: var(--line);
   color: var(--muted);
   cursor: default;
+}
+
+.video-carousel .video-toggle {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: var(--count-height);
+  color: var(--muted);
+}
+
+.video-toggle::before {
+  content: "";
+  border-block: 4px solid transparent;
+  border-left: 7px solid currentColor;
+}
+
+.video-toggle[data-playing]::before {
+  width: 7px;
+  height: 8px;
+  box-sizing: border-box;
+  border: 0;
+  border-inline: 2px solid currentColor;
+}
+
+.video-timeline {
+  appearance: none;
+  width: 100%;
+  height: var(--count-height);
+  margin: 0;
+  background: linear-gradient(to right, #aaa var(--progress, 0%), var(--line) 0) center / 100% 2px no-repeat;
+  cursor: pointer;
+}
+
+.video-timeline::-webkit-slider-thumb {
+  appearance: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #999;
+}
+
+.video-timeline::-moz-range-thumb {
+  width: 9px;
+  height: 9px;
+  border: 0;
+  border-radius: 50%;
+  background: #999;
 }
 
 .video-carousel-previous {
