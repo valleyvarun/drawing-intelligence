@@ -5,6 +5,7 @@
   --muted: #707070;
   --line: #e8e8e8;
   --frame-border: 1px solid #b0b0b0;
+  --slide-label-color: #b0b0b0;
   --accent: #a33399;
   font-family: "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
   color: var(--ink);
@@ -94,7 +95,7 @@ h1 span {
   right: 24px;
   z-index: 2;
   padding: 2px 4px;
-  color: #b0b0b0;
+  color: var(--slide-label-color);
   font-weight: 400;
   pointer-events: none;
 }
@@ -173,11 +174,6 @@ h1 span {
   left: 68%;
 }
 
-#slide-2 .temporary-wip-badge {
-  top: 16px;
-  left: 20px;
-}
-
 #slide-1 .temporary-note {
   top: 8%;
   left: 12%;
@@ -210,32 +206,33 @@ h1 span {
   line-height: 1.4;
 }
 
-#slide-2 .temporary-note {
-  bottom: 12%;
-  left: 6%;
-  width: 38%;
-}
-
-.rough-screenshot {
+.slide-screenshots {
   position: absolute;
-  display: block;
-  object-fit: contain;
-}
-
-.andrej-screenshot {
-  top: 18%;
+  top: 15%;
   left: 5%;
-  width: 40%;
-  height: 30%;
-  object-position: left top;
+  width: 46%;
+  display: grid;
+  gap: clamp(8px, 2vw, 28px);
 }
 
-.yann-screenshot {
-  top: 8%;
-  right: 6%;
-  width: 46%;
-  height: 82%;
-  object-position: right top;
+.slide-screenshots img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.slide-screenshots-right {
+  top: 5%;
+  right: 5%;
+  left: auto;
+  width: 40%;
+}
+
+.slide-screenshot-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: inherit;
 }
 
 @media (max-width: 600px) {
@@ -248,15 +245,6 @@ h1 span {
   #slide-1 .temporary-wip-badge {
     top: 86%;
     left: 60%;
-  }
-
-  #slide-2 .temporary-note {
-    bottom: 4%;
-    width: 86%;
-  }
-
-  .yann-screenshot {
-    height: 55%;
   }
 
 }
@@ -324,7 +312,8 @@ h1 span {
   aspect-ratio: 16 / 9;
 }
 
-.video-carousel-page video {
+.video-carousel-page video,
+.video-carousel-image {
   display: block;
   width: 100%;
   height: 100%;
@@ -518,11 +507,19 @@ h1 span {
   max-width: calc(100% - 48px);
   margin: 0;
   color: var(--accent);
-  font-size: clamp(0.75rem, 1.05vw, 0.9375rem);
   font-weight: 600;
   line-height: 1.5;
   text-align: right;
   pointer-events: none;
+}
+
+.source-credit,
+.video-carousel-caption {
+  font-size: clamp(0.75rem, 1.05vw, 0.9375rem);
+}
+
+.video-carousel-caption {
+  text-align: left;
 }
 
 .source-credit span {

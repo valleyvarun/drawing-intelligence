@@ -55,11 +55,19 @@
             <img src="slide-2-img-dump/unnamed.jpg" alt="Drawing reference 6" style="--x: 77%; --y: 69%; --w: 22%; --h: 29%; --rotation: 3deg">
             <h2 class="video-carousel-title"><span>Drawings from Past to Present</span></h2>
           </div>
-          <div class="video-carousel-page" role="group" aria-label="Page 2: original screenshots" hidden>
-            <span class="temporary-wip-badge"><span aria-hidden="true">&#x1F6A7;</span> WIP</span>
-            <img class="rough-screenshot andrej-screenshot" src="rough/andrej-karpathy-ss.png" alt="Andrej Karpathy post: The hottest new programming language is English">
-            <img class="rough-screenshot yann-screenshot" src="rough/yann-leroy-drawing-ss.png" alt="Yann Leroy post about thinking through drawing">
-            <p class="temporary-note">slide 2 - Why this project? Why drawing is important as a way of communication? Parallels between software programming and fields of design. Thinking through drawing.</p>
+          <div class="video-carousel-page" role="group" aria-label="Page 2: VS Code, Andrej Karpathy, and Revit screenshots" hidden>
+            <div class="slide-screenshots">
+              <img src="imgs/vscode-ss.png" alt="Visual Studio Code screenshot">
+              <img src="rough/andrej-karpathy-ss.png" alt="Andrej Karpathy post: The hottest new programming language is English">
+            </div>
+            <div class="slide-screenshots slide-screenshots-right">
+              <img src="imgs/revit-ss.png" alt="Autodesk Revit screenshot">
+              <div class="slide-screenshot-pair">
+                <img src="imgs/hottest-fire.png" alt="Hottest fire">
+                <img src="imgs/question-marks.png" alt="Question marks">
+              </div>
+            </div>
+            <h2 class="video-carousel-title"><span>Natural Language is More Important than Ever Before?</span></h2>
           </div>
           <button class="video-carousel-next" type="button" aria-label="Next page">&gt;</button>
         </div>
@@ -137,18 +145,23 @@
       <span class="slide-number" aria-label="Slide number 04">04</span>
       <div class="slide-frame video-carousel-frame">
         <h2 class="slide-title"><span>Final Semester Proposal</span></h2>
-        <div class="video-carousel" role="group" aria-label="Slide 5 videos">
+        <div class="video-carousel playback-hidden" role="group" aria-label="Slide 5 proposal pages">
           <div class="video-carousel-controls">
             <button class="video-toggle" type="button" aria-label="Play video" title="Play video"></button>
             <input class="video-timeline" type="range" min="0" max="0" step="0.1" value="0" aria-label="Video position" disabled>
-            <span class="video-carousel-count" aria-live="polite" aria-atomic="true">1/1</span>
+            <span class="video-carousel-count" aria-live="polite" aria-atomic="true">1/2</span>
           </div>
-          <button class="video-carousel-previous" type="button" aria-label="Previous video" disabled>&lt;</button>
-          <div class="video-carousel-page">
+          <button class="video-carousel-previous" type="button" aria-label="Previous page">&lt;</button>
+          <div class="video-carousel-page" data-hide-playback>
+            <img class="video-carousel-image" src="imgs/DI-connections-CAD.png" alt="Drawing Intelligence connections diagram">
+            <h2 class="video-carousel-title"><span>Proposal Part-1: Making my Project More Broadly Applicable</span></h2>
+          </div>
+          <div class="video-carousel-page" hidden>
             <video src="videos/sketch-to-animation.mp4" preload="auto" muted loop playsinline aria-label="Sketch to animation: live photos of architectural scenes"></video>
-            <h2 class="video-carousel-title"><span>Sketch to Animation - living photos of architectural scenes</span></h2>
+            <h2 class="video-carousel-title"><span>Proposal Part-2: Many Design Projects with the Software I have Developed</span></h2>
+            <p class="video-carousel-credit video-carousel-caption"><span>Sketch to Animation - living photos of architectural scenes</span></p>
           </div>
-          <button class="video-carousel-next" type="button" aria-label="Next video" disabled>&gt;</button>
+          <button class="video-carousel-next" type="button" aria-label="Next page">&gt;</button>
         </div>
       </div>
     </section>

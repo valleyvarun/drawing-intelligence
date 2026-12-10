@@ -123,16 +123,37 @@ async function main() {
     await evaluate(`window.slideFive = document.querySelector('#slide-5');
       window.animationVideo = slideFive.querySelector('video');
       presentation.scrollTo({ top: 4 * presentation.clientHeight, behavior: 'instant' });`);
+    await until(`slideFive.querySelector('.video-carousel-image').naturalWidth > 0`, 'slide 5 diagram loads');
+    await until(`(() => {
+      const toolbar = document.querySelector('.drawing-tools').getBoundingClientRect();
+      const frame = slideFive.querySelector('.slide-frame').getBoundingClientRect();
+      const page = slideFive.querySelector('.video-carousel-page:not([hidden])').getBoundingClientRect();
+      return toolbar.width > 0 && toolbar.left > frame.left && toolbar.right < page.left &&
+        toolbar.top > frame.top && toolbar.bottom < frame.bottom;
+    })()`, 'drawing toolbar fits inside the left frame margin');
+    const visibleSlideFiveTitleIsTyped = `(() => {
+      const title = slideFive.querySelector('.video-carousel-page:not([hidden]) .video-carousel-title');
+      return title.querySelector('span').textContent === title.getAttribute('aria-label');
+    })()`;
+    await until(visibleSlideFiveTitleIsTyped, 'slide 5 page 1 typewriter title');
+    assert.equal(await evaluate(`slideFive.querySelector('.video-carousel-count').textContent === '1/2' &&
+      !slideFive.querySelector('.video-carousel-image').closest('.video-carousel-page').hidden &&
+      animationVideo.closest('.video-carousel-page').hidden &&
+      getComputedStyle(slideFive.querySelector('.video-toggle')).visibility === 'hidden'`), true);
+    await evaluate("slideFive.querySelector('.video-carousel-next').click()");
     await until('!animationVideo.paused && animationVideo.currentTime > 0.2', 'slide 5 playback');
-    await until(`slideFive.querySelector('.video-carousel-title span').textContent ===
-      slideFive.querySelector('.video-carousel-title').getAttribute('aria-label')`, 'slide 5 typewriter title');
-    assert.equal(await evaluate(`slideFive.querySelectorAll('.video-carousel-page').length === 1 &&
-      slideFive.querySelector('.video-carousel-count').textContent === '1/1' &&
+    await until(visibleSlideFiveTitleIsTyped, 'slide 5 page 2 typewriter title');
+    assert.equal(await evaluate(`slideFive.querySelectorAll('.video-carousel-page').length === 2 &&
+      slideFive.querySelector('.video-carousel-count').textContent === '2/2' &&
       !slideFive.querySelector('[class*="temporary"], .rough-frame') &&
-      slideFive.querySelector('.video-carousel-previous').disabled &&
-      slideFive.querySelector('.video-carousel-next').disabled && !animationVideo.error`), true);
-    assert.ok(fs.existsSync(path.resolve(__dirname, '../rough/RS-final-project-video.mp4')));
-    console.log('PASS: slide 5 single page, video playback, typewriter title, and original file preserved');
+      getComputedStyle(slideFive.querySelector('.video-toggle')).visibility === 'visible' &&
+      getComputedStyle(slideFive.querySelector('.video-carousel-caption')).textAlign === 'left' &&
+      !animationVideo.error`), true);
+    await evaluate("slideFive.querySelector('.video-carousel-previous').click()");
+    await until("animationVideo.paused && slideFive.querySelector('.video-carousel-count').textContent === '1/2'", 'slide 5 return to diagram');
+    await evaluate("presentation.scrollTo({ top: 5 * presentation.clientHeight, behavior: 'instant' })");
+    await until("document.querySelector('.drawing-tools').hidden", 'toolbar stays off the final slide video grid');
+    console.log('PASS: slide 5 diagram, video playback, typewriter titles, caption placement, and drawing toolbar');
     assert.deepEqual(errors, [], 'No uncaught browser exceptions');
     await send('Browser.close');
   } finally {

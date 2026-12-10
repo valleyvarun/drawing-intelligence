@@ -10,6 +10,7 @@
   toolbar.className = "drawing-tools";
   toolbar.setAttribute("role", "toolbar");
   toolbar.setAttribute("aria-label", "Drawing tools");
+  toolbar.hidden = true;
 
   const drawButton = document.createElement("button");
   drawButton.type = "button";
@@ -84,6 +85,41 @@
     render();
   }
 
+  function positionToolbar() {
+    const frame = activeSlide?.querySelector(".slide-frame");
+    const viewport = presentation.getBoundingClientRect();
+    const bounds = frame?.getBoundingClientRect();
+    if (!bounds || bounds.top < viewport.top || bounds.bottom > viewport.bottom) {
+      toolbar.hidden = true;
+      if (!bounds && enabled) setEnabled(false);
+      return;
+    }
+
+    const inset = 6;
+    const left = bounds.left + inset;
+    const bottom = bounds.bottom - inset;
+    const page = frame.querySelector(".video-carousel-page:not([hidden])");
+    let right = page ? page.getBoundingClientRect().left : bounds.right;
+    const obstacles = frame.querySelectorAll(page
+      ? ".video-carousel-previous"
+      : ".temporary-video-preview, .temporary-note, .temporary-wip-badge");
+    // Allow for the height of the toolbar when the two buttons wrap.
+    for (const obstacle of obstacles) {
+      const rect = obstacle.getBoundingClientRect();
+      if (rect.top < bottom && rect.bottom > bottom - 94) {
+        right = Math.min(right, rect.left);
+      }
+    }
+
+    const space = right - left - inset;
+    const rootFontSize = parseFloat(getComputedStyle(document.documentElement).fontSize);
+    toolbar.hidden = space < 2.75 * rootFontSize + 8 || bounds.height < 106;
+    if (toolbar.hidden && enabled) setEnabled(false);
+    toolbar.style.setProperty("--drawing-space", `${space}px`);
+    toolbar.style.left = `${left}px`;
+    toolbar.style.bottom = `${window.innerHeight - bottom}px`;
+  }
+
   function setEnabled(value) {
     endStroke();
     enabled = value;
@@ -138,8 +174,14 @@
     const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? presentation.clientHeight : 1;
     presentation.scrollBy({ top: event.deltaY * unit, behavior: "instant" });
   }, { passive: false });
-  presentation.addEventListener("scroll", syncSlide, { passive: true });
+  presentation.addEventListener("scroll", () => {
+    syncSlide();
+    positionToolbar();
+  }, { passive: true });
+  const layoutObserver = new ResizeObserver(positionToolbar);
+  layoutObserver.observe(presentation);
   window.addEventListener("resize", resize);
   resize();
   syncSlide();
+  positionToolbar();
 })();
