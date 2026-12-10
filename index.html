@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Drawing Intelligence</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="drawing/drawing.css">
   <script src="script.js" defer></script>
+  <script src="drawing/drawing.js" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -22,18 +24,56 @@
 
   <main class="presentation" aria-label="Presentation slides" tabindex="0">
     <section class="slide" id="slide-1" aria-label="Slide 1 of 6">
-      <div class="slide-frame">slide 1</div>
+      <div class="slide-frame rough-frame">
+        <span class="temporary-wip-badge"><span aria-hidden="true">&#x1F6A7;</span> WIP</span>
+        <figure class="temporary-video-preview">
+          <video src="rough/Video%20Project%2039.mp4" controls playsinline preload="metadata" aria-label="Temporary Harold and Eve animation preview"></video>
+          <figcaption class="temporary-video-caption">(this is not the actual video I will use for the presentation)</figcaption>
+        </figure>
+        <p class="temporary-note">slide 1 - "Harold & Eve" animation goes here -    The characters represent the two core parts of my project Drawing and AI</p></div>
     </section>
     <section class="slide" id="slide-2" aria-label="Slide 2 of 6">
-      <div class="slide-frame">slide 2</div>
+      <span class="slide-number" aria-label="Slide number 01">01</span>
+      <div class="slide-frame rough-frame video-carousel-frame">
+        <h2 class="slide-title"><span>Drawing, Language, AI</span></h2>
+        <div class="video-carousel image-carousel" role="group" aria-label="Slide 2 images">
+          <div class="video-carousel-controls">
+            <span class="video-carousel-count" aria-live="polite" aria-atomic="true">1/2</span>
+          </div>
+          <button class="video-carousel-previous" type="button" aria-label="Previous page">&lt;</button>
+          <div class="video-carousel-page image-dump-page" role="group" aria-label="Page 1: image dump">
+            <img src="slide-2-img-dump/Lascaux-Grotto-cave-paintings-Dordogne-France.webp" alt="Lascaux cave paintings" style="--x: 1%; --y: 3%; --w: 26%; --h: 28%; --rotation: -3deg">
+            <img src="slide-2-img-dump/Uomo_Vitruviano.jpg" alt="Vitruvian Man" style="--x: 30%; --y: 2%; --w: 16%; --h: 38%; --rotation: 2deg">
+            <img src="slide-2-img-dump/Lions_painting,_Chauvet_Cave_(museum_replica).jpg" alt="Lion paintings from Chauvet Cave (museum replica)" style="--x: 49%; --y: 4%; --w: 27%; --h: 26%; --rotation: -2deg">
+            <img src="slide-2-img-dump/walle-ca54.webp" alt="WALL-E reference" style="--x: 79%; --y: 2%; --w: 20%; --h: 29%; --rotation: 4deg">
+            <img src="slide-2-img-dump/1722997261351.jpeg" alt="Drawing reference 1" style="--x: 3%; --y: 37%; --w: 23%; --h: 27%; --rotation: 2deg">
+            <img src="slide-2-img-dump/Leonardo_da_Vinci_-_RCIN_919102,_Recto_The_fetus_in_the_womb.jpg" alt="Leonardo da Vinci study of a fetus in the womb" style="--x: 29%; --y: 44%; --w: 18%; --h: 37%; --rotation: -4deg">
+            <img src="slide-2-img-dump/9d5babb954e9e9f0dd39051cbe6ae953.jpg" alt="Drawing reference 2" style="--x: 50%; --y: 34%; --w: 24%; --h: 29%; --rotation: 3deg">
+            <img src="slide-2-img-dump/images.jpeg" alt="Drawing reference 3" style="--x: 78%; --y: 36%; --w: 21%; --h: 27%; --rotation: -3deg">
+            <img src="slide-2-img-dump/82cf466a3ff98b710e68efda7b4a5570.jpg" alt="Drawing reference 4" style="--x: 1%; --y: 69%; --w: 25%; --h: 29%; --rotation: -2deg">
+            <img src="slide-2-img-dump/fec270202953107.66a7eb6530166.webp" alt="Drawing reference 5" style="--x: 49%; --y: 68%; --w: 25%; --h: 29%; --rotation: -2deg">
+            <img src="slide-2-img-dump/unnamed.jpg" alt="Drawing reference 6" style="--x: 77%; --y: 69%; --w: 22%; --h: 29%; --rotation: 3deg">
+            <h2 class="video-carousel-title"><span>Drawings from Past to Present</span></h2>
+          </div>
+          <div class="video-carousel-page" role="group" aria-label="Page 2: original screenshots" hidden>
+            <span class="temporary-wip-badge"><span aria-hidden="true">&#x1F6A7;</span> WIP</span>
+            <img class="rough-screenshot andrej-screenshot" src="rough/andrej-karpathy-ss.png" alt="Andrej Karpathy post: The hottest new programming language is English">
+            <img class="rough-screenshot yann-screenshot" src="rough/yann-leroy-drawing-ss.png" alt="Yann Leroy post about thinking through drawing">
+            <p class="temporary-note">slide 2 - Why this project? Why drawing is important as a way of communication? Parallels between software programming and fields of design. Thinking through drawing.</p>
+          </div>
+          <button class="video-carousel-next" type="button" aria-label="Next page">&gt;</button>
+        </div>
+      </div>
     </section>
     <section class="slide" id="slide-3" aria-label="Slide 3 of 6">
+      <span class="slide-number" aria-label="Slide number 02">02</span>
       <div class="slide-frame video-carousel-frame">
+        <h2 class="slide-title"><span>Sketching Instructions, Agentic CAD</span></h2>
         <div class="video-carousel" role="group" aria-label="Slide 3 videos">
           <div class="video-carousel-controls">
             <button class="video-toggle" type="button" aria-label="Play video" title="Play video"></button>
             <input class="video-timeline" type="range" min="0" max="0" step="0.1" value="0" aria-label="Video position" disabled>
-            <span class="video-carousel-count" aria-live="polite" aria-atomic="true">1/3</span>
+            <span class="video-carousel-count" aria-live="polite" aria-atomic="true">1/4</span>
           </div>
           <button class="video-carousel-previous" type="button" aria-label="Previous video" disabled>&lt;</button>
           <div class="video-carousel-page">
@@ -45,6 +85,18 @@
             <h2 class="video-carousel-title"><span>Prototype-1: "Crayon" - a Rhino plugin made at AEC Tech Hackathon 2026</span></h2>
             <p class="video-carousel-credit" role="note"><span>by Varun, Kevin, Ansh, Anmol</span></p>
           </div>
+          <div class="video-carousel-page" data-hide-playback hidden>
+            <video class="carousel-left-video" src="videos/crayon-download-h264.mp4" preload="auto" muted loop playsinline aria-label="Crayon download walkthrough"></video>
+            <div class="crayon-milestones">
+              <div>
+                <p class="crayon-download-count">100+ downloads in 4 days</p>
+                <p class="crayon-reaction-count">900+ reactions on Linkedin</p>
+              </div>
+              <img class="ant-ai-logo" src="imgs/ant-ai-logo.png" alt="Ant AI">
+            </div>
+            <img class="carousel-right-image" src="imgs/crayon-linkedin-post.png" alt="LinkedIn post introducing Crayon, a spatial sketching and agentic AI plugin for Rhino">
+            <h2 class="video-carousel-title"><span>Crayon launched on LinkedIn</span></h2>
+          </div>
           <div class="video-carousel-page" hidden>
             <video src="videos/treehouse-timelapse-30sec-cut-extra2.mp4" preload="metadata" muted loop playsinline aria-label="Treehouse timelapse"></video>
             <h2 class="video-carousel-title"><span>Treehouse timelapse - a little project using Crayon</span></h2>
@@ -54,16 +106,58 @@
       </div>
     </section>
     <section class="slide" id="slide-4" aria-label="Slide 4 of 6">
-      <div class="slide-frame">slide 4</div>
+      <span class="slide-number" aria-label="Slide number 03">03</span>
+      <div class="slide-frame video-carousel-frame">
+        <h2 class="slide-title"><span>Sketching Tools in 3D</span></h2>
+        <div class="video-carousel" role="group" aria-label="Slide 4 videos">
+          <div class="video-carousel-controls">
+            <button class="video-toggle" type="button" aria-label="Play video" title="Play video"></button>
+            <input class="video-timeline" type="range" min="0" max="0" step="0.1" value="0" aria-label="Video position" disabled>
+            <span class="video-carousel-count" aria-live="polite" aria-atomic="true">1/2</span>
+          </div>
+          <button class="video-carousel-previous" type="button" aria-label="Previous video" disabled>&lt;</button>
+          <div class="video-carousel-page">
+            <video src="videos/drawing-app-intro.mp4" preload="metadata" muted loop playsinline aria-label="Drawing app introduction"></video>
+            <h2 class="video-carousel-title"><span>Prototype-2: Building my own 3D Sketching + Agentic AI app</span></h2>
+          </div>
+          <div class="video-carousel-page video-carousel-grid" data-playback-cycle="30" hidden>
+            <h2 class="video-carousel-title"><span>Experiment-2: Developing Different Types of 3D Freehand Sketching Tools and Methods of Drawing</span></h2>
+            <video src="videos/3d-pipe-drawing-modes.mp4" preload="metadata" muted loop playsinline aria-label="3D pipe drawing modes, cell 1"></video>
+            <video src="videos/spokes-gluegun.mp4" preload="metadata" muted loop playsinline aria-label="Spokes and gluegun drawing tools, cell 2"></video>
+            <video src="videos/greasepencil-airbrush.mp4" preload="metadata" muted loop playsinline aria-label="Grease pencil and airbrush, cell 3"></video>
+            <video src="videos/printer-drawing-tools.mp4" preload="metadata" muted loop playsinline aria-label="Printer drawing tools, cell 4"></video>
+            <video src="videos/polyline-fill-tools.mp4" preload="metadata" muted loop playsinline aria-label="Polyline fill tools, cell 5"></video>
+            <video src="videos/mesh-sketching.mp4" preload="metadata" muted loop playsinline aria-label="Mesh sketching, cell 6"></video>
+          </div>
+          <button class="video-carousel-next" type="button" aria-label="Next video" disabled>&gt;</button>
+        </div>
+      </div>
     </section>
     <section class="slide" id="slide-5" aria-label="Slide 5 of 6">
-      <div class="slide-frame">slide 5</div>
+      <span class="slide-number" aria-label="Slide number 04">04</span>
+      <div class="slide-frame video-carousel-frame">
+        <h2 class="slide-title"><span>Final Semester Proposal</span></h2>
+        <div class="video-carousel" role="group" aria-label="Slide 5 videos">
+          <div class="video-carousel-controls">
+            <button class="video-toggle" type="button" aria-label="Play video" title="Play video"></button>
+            <input class="video-timeline" type="range" min="0" max="0" step="0.1" value="0" aria-label="Video position" disabled>
+            <span class="video-carousel-count" aria-live="polite" aria-atomic="true">1/1</span>
+          </div>
+          <button class="video-carousel-previous" type="button" aria-label="Previous video" disabled>&lt;</button>
+          <div class="video-carousel-page">
+            <video src="videos/sketch-to-animation.mp4" preload="auto" muted loop playsinline aria-label="Sketch to animation: live photos of architectural scenes"></video>
+            <h2 class="video-carousel-title"><span>Sketch to Animation - living photos of architectural scenes</span></h2>
+          </div>
+          <button class="video-carousel-next" type="button" aria-label="Next video" disabled>&gt;</button>
+        </div>
+      </div>
     </section>
     <section class="slide video-grid" id="slide-6" aria-label="Slide 6 of 6: Drawing videos">
       <video src="summer/videos/slide-1/harold%201.mp4" muted loop playsinline aria-label="Drawing video 1"></video>
       <video src="summer/videos/slide-1/harold%202.mp4" muted loop playsinline aria-label="Drawing video 2"></video>
       <video src="summer/videos/slide-1/harold%203.mp4" muted loop playsinline aria-label="Drawing video 3"></video>
       <video src="summer/videos/slide-1/harold%204.mp4" muted loop playsinline aria-label="Drawing video 4"></video>
+      <p class="source-credit"><span>Source material from - "Harold and the Purple Crayon" (book) by Crockett Johnson</span></p>
     </section>
   </main>
 </body>

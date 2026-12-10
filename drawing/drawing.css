@@ -1,0 +1,59 @@
+.drawing-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.drawing-overlay.is-drawing {
+  pointer-events: auto;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.drawing-tools {
+  position: fixed;
+  left: 24px;
+  bottom: 24px;
+  z-index: 51;
+  display: flex;
+  gap: 6px;
+  padding: 6px;
+  border: var(--frame-border);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.drawing-tools button {
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  cursor: pointer;
+}
+
+.drawing-tools button:hover {
+  border-color: var(--accent);
+}
+
+.drawing-tools button[aria-pressed="true"] {
+  background: var(--accent);
+  color: #fff;
+}
+
+.drawing-tools button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+  .drawing-tools {
+    left: 12px;
+    bottom: 12px;
+  }
+}
