@@ -7,6 +7,21 @@ const activeVideos = new WeakSet();
 const playbackRequests = new WeakMap();
 const playbackVisibilityThreshold = 0.75;
 
+const openingVideo = document.querySelector("#harold-eve-video");
+const openingPlayButton = document.querySelector(".opening-video-play");
+
+openingPlayButton.hidden = !openingVideo.paused;
+openingPlayButton.addEventListener("click", () => {
+  openingVideo.play().catch(error => console.warn("Harold and Eve playback failed:", error));
+});
+openingVideo.addEventListener("play", () => {
+  if (document.activeElement === openingPlayButton) openingVideo.focus({ preventScroll: true });
+  openingPlayButton.hidden = true;
+});
+openingVideo.addEventListener("pause", () => {
+  openingPlayButton.hidden = false;
+});
+
 function pauseVideo(video) {
   // Invalidate pending play attempts, including retries from a previous visit.
   playbackRequests.delete(video);
@@ -297,7 +312,7 @@ document.addEventListener("keydown", (event) => {
   }[event.key];
 
   if (!direction || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || (event.shiftKey && !angleKey)) return;
-  if (event.target instanceof Element && event.target.closest("input, textarea, select, [contenteditable], [role='slider']")) return;
+  if (event.target instanceof Element && event.target.closest("input, textarea, select, video[controls], [contenteditable], [role='slider']")) return;
 
   event.preventDefault();
   if (event.repeat || !presentation.clientHeight) return;

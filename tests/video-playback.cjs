@@ -75,6 +75,29 @@ async function main() {
         Math.abs(bounds.bottom - content.bottom - parseFloat(padding.paddingBottom)) > 1;
     }).map(frame => frame.parentElement.id)`);
     assert.deepEqual(misplacedFrames, [], 'Each slide frame should fill the slide between its top and bottom padding');
+    await until('openingVideo.readyState >= 1', 'Harold and Eve metadata loads');
+    assert.equal(await evaluate(`openingVideo.controls && !openingVideo.autoplay && openingVideo.paused &&
+      openingVideo.currentTime === 0 && !openingPlayButton.hidden &&
+      document.querySelector('.drawing-tools').hidden`), true, 'Slide 1 starts paused with native controls and no drawing tools');
+    const playCenter = await evaluate(`(() => {
+      const frame = openingVideo.parentElement.getBoundingClientRect();
+      const video = openingVideo.getBoundingClientRect();
+      const button = openingPlayButton.getBoundingClientRect();
+      return {
+        fillsFrame: Math.abs(frame.width - video.width) <= 2 && Math.abs(frame.height - video.height) <= 2,
+        isCentered: Math.abs(frame.x + frame.width / 2 - (button.x + button.width / 2)) < 1 &&
+          Math.abs(frame.y + frame.height / 2 - (button.y + button.height / 2)) < 1,
+        x: button.x + button.width / 2,
+        y: button.y + button.height / 2,
+      };
+    })()`);
+    assert.ok(playCenter.fillsFrame && playCenter.isCentered, 'The opening video fills its frame and the play button is centered');
+    const click = { x: playCenter.x, y: playCenter.y, button: 'left', clickCount: 1 };
+    await send('Input.dispatchMouseEvent', { type: 'mousePressed', ...click });
+    await send('Input.dispatchMouseEvent', { type: 'mouseReleased', ...click });
+    await until('!openingVideo.paused && openingVideo.currentTime > 0.2 && openingPlayButton.hidden', 'manual playback on slide 1');
+    await evaluate('openingVideo.pause()');
+    await until('openingVideo.paused && !openingPlayButton.hidden', 'slide 1 returns to the paused state');
     await evaluate(`window.targetVideo = document.querySelector('#slide-3 .carousel-left-video');
       window.slideThree = document.querySelector('#slide-3');
       window.carouselThree = carouselBySlide.get(slideThree);
@@ -120,6 +143,42 @@ async function main() {
     await evaluate("presentation.scrollTo({ top: 2 * presentation.clientHeight, behavior: 'instant' })");
     await until('!targetVideo.paused && targetVideo.currentTime > 0.1', 'slide return resumes playback');
     console.log('PASS: manual pause/resume and slide exit/return');
+    await evaluate(`window.slideFour = document.querySelector('#slide-4');
+      window.rhinoPage = slideFour.querySelector('.video-carousel-diagonal');
+      presentation.scrollTo({ top: 3 * presentation.clientHeight, behavior: 'instant' });`);
+    const nextSlideFourPage = "slideFour.querySelector('.video-carousel-next').click()";
+    await evaluate(nextSlideFourPage);
+    await until(`(() => {
+      const videos = [...rhinoPage.querySelectorAll('video')];
+      return videos.length === 2 && videos.every(video => !video.paused && video.currentTime > 0.2);
+    })()`, 'both Rhino demos play on slide 4 page 2');
+    assert.equal(await evaluate(`(() => {
+      const page = rhinoPage.getBoundingClientRect();
+      const left = rhinoPage.querySelector('.video-bottom-left').getBoundingClientRect();
+      const right = rhinoPage.querySelector('.video-top-right').getBoundingClientRect();
+      return slideFour.querySelector('.video-carousel-count').textContent === '2/3' &&
+        left.right < right.left && right.bottom < left.top &&
+        Math.abs(left.left - page.left) < 1 && Math.abs(left.bottom - page.bottom) < 1 &&
+        Math.abs(right.right - page.right) < 1 && Math.abs(right.top - page.top) < 1;
+    })()`), true, 'Rhino demos occupy opposite corners of slide 4 page 2');
+    await until(`(() => {
+      const pc = rhinoPage.querySelector('.image-top-left');
+      const tablet = rhinoPage.querySelector('.image-bottom-right');
+      if (!pc.naturalWidth || !tablet.naturalWidth) return false;
+      const topVideo = rhinoPage.querySelector('.video-top-right').getBoundingClientRect();
+      const bottomVideo = rhinoPage.querySelector('.video-bottom-left').getBoundingClientRect();
+      const pcBox = pc.getBoundingClientRect();
+      const tabletBox = tablet.getBoundingClientRect();
+      const centerY = ({ top, height }) => top + height / 2;
+      return pcBox.right < topVideo.left && Math.abs(centerY(pcBox) - centerY(topVideo)) < 1 &&
+        tabletBox.left > bottomVideo.right && Math.abs(centerY(tabletBox) - centerY(bottomVideo)) < 1 &&
+        Math.abs(pcBox.width - topVideo.width * 0.6) < 1 &&
+        Math.abs(tabletBox.width - bottomVideo.width * 0.6) < 1;
+    })()`, 'hardware images load beside the Rhino demos');
+    await evaluate(nextSlideFourPage);
+    assert.equal(await evaluate(`rhinoPage.hidden && [...rhinoPage.querySelectorAll('video')].every(video => video.paused) &&
+      !slideFour.querySelector('.video-carousel-grid').hidden &&
+      slideFour.querySelector('.video-carousel-count').textContent === '3/3'`), true, 'Original slide 4 grid moves to page 3');
     await evaluate(`window.slideFive = document.querySelector('#slide-5');
       window.animationVideo = slideFive.querySelector('video');
       presentation.scrollTo({ top: 4 * presentation.clientHeight, behavior: 'instant' });`);

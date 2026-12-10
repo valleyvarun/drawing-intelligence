@@ -87,28 +87,23 @@
 
   function positionToolbar() {
     const frame = activeSlide?.querySelector(".slide-frame");
+    const page = frame?.querySelector(".video-carousel-page:not([hidden])");
     const viewport = presentation.getBoundingClientRect();
     const bounds = frame?.getBoundingClientRect();
-    if (!bounds || bounds.top < viewport.top || bounds.bottom > viewport.bottom) {
+    if (!page || bounds.top < viewport.top || bounds.bottom > viewport.bottom) {
       toolbar.hidden = true;
-      if (!bounds && enabled) setEnabled(false);
+      if (!page && enabled) setEnabled(false);
       return;
     }
 
     const inset = 6;
     const left = bounds.left + inset;
     const bottom = bounds.bottom - inset;
-    const page = frame.querySelector(".video-carousel-page:not([hidden])");
-    let right = page ? page.getBoundingClientRect().left : bounds.right;
-    const obstacles = frame.querySelectorAll(page
-      ? ".video-carousel-previous"
-      : ".temporary-video-preview, .temporary-note, .temporary-wip-badge");
+    let right = page.getBoundingClientRect().left;
+    const previous = frame.querySelector(".video-carousel-previous").getBoundingClientRect();
     // Allow for the height of the toolbar when the two buttons wrap.
-    for (const obstacle of obstacles) {
-      const rect = obstacle.getBoundingClientRect();
-      if (rect.top < bottom && rect.bottom > bottom - 94) {
-        right = Math.min(right, rect.left);
-      }
+    if (previous.top < bottom && previous.bottom > bottom - 94) {
+      right = Math.min(right, previous.left);
     }
 
     const space = right - left - inset;

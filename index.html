@@ -24,13 +24,10 @@
 
   <main class="presentation" aria-label="Presentation slides" tabindex="0">
     <section class="slide" id="slide-1" aria-label="Slide 1 of 6">
-      <div class="slide-frame rough-frame">
-        <span class="temporary-wip-badge"><span aria-hidden="true">&#x1F6A7;</span> WIP</span>
-        <figure class="temporary-video-preview">
-          <video src="rough/Video%20Project%2039.mp4" controls playsinline preload="metadata" aria-label="Temporary Harold and Eve animation preview"></video>
-          <figcaption class="temporary-video-caption">(this is not the actual video I will use for the presentation)</figcaption>
-        </figure>
-        <p class="temporary-note">slide 1 - "Harold & Eve" animation goes here -    The characters represent the two core parts of my project Drawing and AI</p></div>
+      <div class="slide-frame opening-video-frame">
+        <video id="harold-eve-video" src="videos/harold-eve-web.mp4" controls playsinline preload="metadata" aria-label="Harold and Eve"></video>
+        <button class="opening-video-play" type="button" aria-label="Play Harold and Eve" aria-controls="harold-eve-video" hidden></button>
+      </div>
     </section>
     <section class="slide" id="slide-2" aria-label="Slide 2 of 6">
       <span class="slide-number" aria-label="Slide number 01">01</span>
@@ -121,12 +118,22 @@
           <div class="video-carousel-controls">
             <button class="video-toggle" type="button" aria-label="Play video" title="Play video"></button>
             <input class="video-timeline" type="range" min="0" max="0" step="0.1" value="0" aria-label="Video position" disabled>
-            <span class="video-carousel-count" aria-live="polite" aria-atomic="true">1/2</span>
+            <span class="video-carousel-count" aria-live="polite" aria-atomic="true">1/3</span>
           </div>
           <button class="video-carousel-previous" type="button" aria-label="Previous video" disabled>&lt;</button>
           <div class="video-carousel-page">
             <video src="videos/drawing-app-intro.mp4" preload="metadata" muted loop playsinline aria-label="Drawing app introduction"></video>
             <h2 class="video-carousel-title"><span>Prototype-2: Building my own 3D Sketching + Agentic AI app</span></h2>
+          </div>
+          <div class="video-carousel-page video-carousel-diagonal" role="group" aria-label="Drawing Intelligence and Rhino demos" hidden>
+            <img class="image-top-left" src="imgs/main-pc.jpg" alt="Main PC">
+            <video class="video-bottom-left" src="videos/di-rhino-connect.mp4" preload="metadata" muted loop playsinline aria-label="DI–Rhino Connect demo"></video>
+            <video class="video-top-right" src="videos/rhino-di.mp4" preload="metadata" muted loop playsinline aria-label="Rhino–DI demo"></video>
+            <img class="image-bottom-right" src="imgs/graphics-tablet.jpg" alt="Graphics tablet">
+            <svg class="rhino-connection-arrows" viewBox="0 0 1600 900" role="img" aria-label="Arrows from the main PC to the DI–Rhino Connect video and from the graphics tablet to the Rhino–DI video">
+              <path d="M390 176 C250 176 200 280 200 452 M176 426 L200 452 L224 426" />
+              <path d="M1266 695 C1372 695 1488 560 1488 450 M1464 476 L1488 450 L1512 476" />
+            </svg>
           </div>
           <div class="video-carousel-page video-carousel-grid" data-playback-cycle="30" hidden>
             <h2 class="video-carousel-title"><span>Experiment-2: Developing Different Types of 3D Freehand Sketching Tools and Methods of Drawing</span></h2>
